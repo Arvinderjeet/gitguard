@@ -1,7 +1,7 @@
 """Industrial Tactical Monolith Terminal Diagnostic Cards using Rich."""
 
 import sys
-from typing import List, Optional
+from typing import List, Optional, Tuple
 from rich.console import Console
 from rich.panel import Panel
 from rich.table import Table
@@ -10,6 +10,7 @@ from rich.text import Text
 from gitguard.engine.models import Finding, Severity
 
 console = Console(highlight=False)
+Tuple_Style = Tuple[str, str, str]
 
 
 def get_severity_style(severity: Severity) -> Tuple_Style:
@@ -21,9 +22,6 @@ def get_severity_style(severity: Severity) -> Tuple_Style:
         return "bold black on cyan", "bold cyan", "cyan"
     else:
         return "bold white on blue", "bold blue", "blue"
-
-
-Tuple_Style = tuple[str, str, str]
 
 
 def render_terminal_cards(

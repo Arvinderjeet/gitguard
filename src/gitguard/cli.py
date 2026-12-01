@@ -97,6 +97,12 @@ def scan(diff_only: bool, output_format: str, fail_on: str, config: Path, output
         # If no staged files exist
         if not staged_files:
             safe_echo(f"✔ GitGuard: 0 staged changes detected ({duration:.2f}s)")
+            if output:
+                fmt = output_format.lower()
+                if fmt == "sarif":
+                    output.write_text(export_sarif_json([]), encoding="utf-8")
+                else:
+                    output.write_text("[]", encoding="utf-8")
             sys.exit(0)
 
         # Output formatting

@@ -31,18 +31,14 @@ jobs:
           python -m pip install --upgrade pip
           pip install .
 
+      - name: Run Unit & Synthetic Security Tests
+        run: python -m unittest discover -s tests -v
+
       - name: Run GitGuard Pre-Commit / CI Gate
-        run: |
-          # Compare PR branch against base branch or HEAD~1
-          if [ "${{ github.event_name }}" = "pull_request" ]; then
-            git diff origin/${{ github.base_ref }}...HEAD > pr.diff
-          else
-            git diff HEAD~1 HEAD > pr.diff || true
-          fi
-          gitguard scan --ci --sarif gitguard-results.sarif --fail-on HIGH
+        run: gitguard scan --format sarif --output gitguard-results.sarif --fail-on HIGH
 
       - name: Upload SARIF Security Findings to GitHub Code Scanning
-        uses: github/codeql-action/upload-sarif@v3
+        uses: github/codeql-action/upload-sarif@v4
         if: always()
         with:
           sarif_file: gitguard-results.sarif
