@@ -1,0 +1,14 @@
+/target/
+**/*.rs.bk
+*.pdb
+.gitguard/audit.log
+
+# GitGuard Secret Containment Rules
+.env
+
+# Python cache & packaging artifacts
+__pycache__/
+*.py[cod]
+build/
+dist/
+*.egg-info/

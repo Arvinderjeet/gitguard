@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gitguard"
+version = "0.1.0"
+description = "Automated DevSecOps Pre-Commit & CI/CD Security Linter"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [
+    { name = "GitGuard Authors" }
+]
+dependencies = [
+    "click>=8.1.0",
+    "rich>=13.0.0",
+    "pyyaml>=6.0.0",
+    "pydantic>=2.0.0"
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0"
+]
+
+[project.scripts]
+gitguard = "gitguard.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
